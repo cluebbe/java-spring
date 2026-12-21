@@ -1,0 +1,13 @@
+# Build
+target/
+node_modules/
+
+# Laufzeit
+logs/
+*.log
+
+# IDE / Betriebssystem
+.idea/
+*.iml
+.vscode/
+.DS_Store

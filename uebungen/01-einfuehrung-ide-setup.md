@@ -1,0 +1,124 @@
+# Lektion 1 – Einführung, Kennenlernen, IDE-Setup
+
+**Tag 1 · Vormittag · ca. 30 Minuten Übungszeit**
+
+> **Im Kurs:** Aufgabe 1 und 2
+>
+> **Optional, zum Nacharbeiten:** Aufgabe 3 (Maven-Phasen zeigt die Kursleitung live)
+
+## Lernziele
+
+- Sie haben eine lauffähige Entwicklungsumgebung (JDK 21, IDE, Maven).
+- Sie können ein Maven-Projekt anlegen, bauen und starten.
+- Sie kennen den Aufbau eines Maven-Projekts und die Rolle der `pom.xml`.
+
+## Vorab: Ziele und Erwartungen
+
+Notieren Sie für sich (2 Minuten), danach kurze Runde:
+
+1. Was ist Ihr beruflicher Hintergrund, welche Sprachen kennen Sie?
+2. Was wollen Sie nach dieser Woche können? (konkret, z. B. „eine REST-API mit Datenbank bauen“)
+3. Welches Thema der Agenda ist für Sie am wichtigsten?
+
+---
+
+## Aufgabe 1 – Werkzeuge prüfen
+
+Öffnen Sie ein Terminal und prüfen Sie die installierten Versionen:
+
+```bash
+java -version
+mvn -version
+git --version
+```
+
+Falls `mvn` fehlt: Die IDE (IntelliJ IDEA, Eclipse, VS Code mit „Extension Pack for Java“) bringt meist ein eigenes Maven mit. Alternativ kann der Maven Wrapper (`./mvnw`) eines Projekts genutzt werden.
+
+## Aufgabe 2 – Erstes Maven-Projekt
+
+1. Legen Sie ein neues Maven-Projekt an:
+   - IntelliJ: *File → New → Project → Maven Archetype* (`maven-archetype-quickstart`) **oder**
+   - Terminal:
+     ```bash
+     mvn archetype:generate -DgroupId=de.schulung -DartifactId=hello-maven \
+         -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+     ```
+2. Stellen Sie in der `pom.xml` die Java-Version auf 21 ein (`maven.compiler.release`).
+3. Schreiben Sie eine Klasse `de.schulung.hello.HelloMaven`. Sie soll ausgeben:
+   - einen Gruß mit dem Benutzernamen (`System.getProperty("user.name")`)
+   - die laufende Java-Version (`System.getProperty("java.version")`)
+   - die Anzahl der übergebenen Programmargumente
+4. Starten Sie das Programm aus der IDE **und** über Maven.
+
+## Aufgabe 3 – Maven verstehen · optional
+
+Führen Sie nacheinander aus und beobachten Sie, was im Ordner `target/` passiert:
+
+```bash
+mvn clean
+mvn compile
+mvn package
+```
+
+Beantworten Sie:
+
+- a) Wo liegen Quellcode und Tests in einem Maven-Projekt?
+- b) Was ist der Unterschied zwischen `compile` und `package`?
+- c) Was steht in `groupId`, `artifactId` und `version`?
+- d) Wo speichert Maven heruntergeladene Bibliotheken?
+
+## Bonus – IDE-Produktivität
+
+Finden Sie in Ihrer IDE die Tastenkürzel für: Klasse suchen, Code formatieren, Umbenennen (Refactor → Rename), Methode extrahieren, Programm starten, Debugger starten. Legen Sie eine Live-Template-Abkürzung `sout` → `System.out.println()` an (oder prüfen Sie, ob es sie schon gibt).
+
+---
+
+# Lösungen
+
+### Lösung Aufgabe 2
+
+Vollständiges Projekt: [`code/01-hello-maven`](../code/01-hello-maven)
+
+```xml
+<properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+</properties>
+```
+
+```java
+package de.schulung.hello;
+
+public class HelloMaven {
+
+    public static void main(String[] args) {
+        String javaVersion = System.getProperty("java.version");
+        String user = System.getProperty("user.name");
+
+        System.out.println("Hallo " + user + "!");
+        System.out.println("Dieses Programm läuft auf Java " + javaVersion);
+        System.out.println("Anzahl Programm-Argumente: " + args.length);
+    }
+}
+```
+
+Start über Maven (das Projekt konfiguriert dafür das `exec-maven-plugin`):
+
+```bash
+cd code/01-hello-maven
+mvn compile exec:java
+mvn compile exec:java -Dexec.args="a b c"   # mit Argumenten
+```
+
+### Lösung Aufgabe 3
+
+| Befehl | Wirkung |
+|---|---|
+| `mvn clean` | löscht `target/` |
+| `mvn compile` | übersetzt `src/main/java` nach `target/classes` |
+| `mvn package` | compile + Tests (`test`) + JAR in `target/hello-maven-1.0.0-SNAPSHOT.jar` |
+
+- a) `src/main/java` (Code), `src/main/resources` (Konfiguration), `src/test/java` (Tests).
+- b) `package` durchläuft alle vorherigen Phasen des Lebenszyklus (validate → compile → test → package) und erzeugt zusätzlich das Artefakt.
+- c) Die **Koordinaten** des Projekts: Organisation (`de.schulung`), Projektname (`hello-maven`), Version. `-SNAPSHOT` bedeutet „Entwicklungsstand, noch nicht freigegeben“.
+- d) Im lokalen Repository `~/.m2/repository`.

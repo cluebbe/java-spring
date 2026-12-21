@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bibliothek – Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+    <h1>Bibliothek</h1>
+    <nav>
+        <a href="index.html">Bestand</a>
+        <a href="chat.html" aria-current="page">Chat</a>
+        <a href="swagger-ui.html">API-Doku</a>
+    </nav>
+</header>
+
+<main class="karte chat">
+    <h2>Chat (WebSocket-Demo)</h2>
+    <p id="status">Verbinde …</p>
+    <div id="verlauf" class="verlauf" aria-live="polite"></div>
+    <form id="formular" class="suche">
+        <input id="name" placeholder="Name" size="10" required>
+        <input id="text" placeholder="Nachricht" style="flex:1" required>
+        <button type="submit">Senden</button>
+    </form>
+</main>
+
+<script>
+    // Lektion 12 – Chat mit der nativen WebSocket-API des Browsers
+    const protokoll = location.protocol === 'https:' ? 'wss' : 'ws';
+    const ws = new WebSocket(`${protokoll}://${location.host}/ws/chat`);
+    const status = document.querySelector('#status');
+    const verlauf = document.querySelector('#verlauf');
+
+    ws.onopen = () => (status.textContent = 'Verbunden ✔ – öffnen Sie die Seite in einem zweiten Tab!');
+    ws.onclose = () => (status.textContent = 'Verbindung getrennt');
+    ws.onmessage = (event) => {
+        const p = document.createElement('p');
+        p.textContent = event.data;
+        verlauf.append(p);
+        verlauf.scrollTop = verlauf.scrollHeight;
+    };
+
+    document.querySelector('#formular').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.querySelector('#name').value.trim();
+        const text = document.querySelector('#text');
+        ws.send(`${name}: ${text.value}`);
+        text.value = '';
+        text.focus();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bibliothek</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+    <h1>Bibliothek</h1>
+    <nav>
+        <a href="index.html" aria-current="page">Bestand</a>
+        <a href="chat.html">Chat</a>
+        <a href="swagger-ui.html">API-Doku</a>
+    </nav>
+</header>
+
+<main class="layout">
+    <section class="karte" aria-labelledby="bestand-titel">
+        <div class="zeile">
+            <h2 id="bestand-titel">Bestand</h2>
+            <form id="suche" class="suche">
+                <input id="suchtext" type="search" placeholder="Titel suchen …" aria-label="Titel suchen">
+                <button type="submit">Suchen</button>
+            </form>
+        </div>
+        <table>
+            <thead>
+            <tr><th>Titel</th><th>Autor</th><th>Jahr</th><th>Genre</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="buecher"></tbody>
+        </table>
+        <div class="seiten">
+            <button id="zurueck" type="button">« zurück</button>
+            <span id="seiteninfo"></span>
+            <button id="weiter" type="button">weiter »</button>
+        </div>
+    </section>
+
+    <aside class="spalte">
+        <section class="karte" aria-labelledby="neu-titel">
+            <h2 id="neu-titel">Neues Buch</h2>
+            <form id="neues-buch" class="formular">
+                <label>ISBN <input name="isbn" required placeholder="978-…"></label>
+                <label>Titel <input name="titel" required></label>
+                <label>Autor <input name="autor" required></label>
+                <label>Jahr <input name="erscheinungsjahr" type="number" required min="1450" max="2100"></label>
+                <label>Genre
+                    <select name="genre">
+                        <option>IT</option><option>ROMAN</option><option>SACHBUCH</option>
+                        <option>KRIMI</option><option>KINDERBUCH</option>
+                    </select>
+                </label>
+                <button type="submit">Speichern</button>
+            </form>
+        </section>
+
+        <section class="karte" aria-labelledby="live-titel">
+            <h2 id="live-titel">Live-Ereignisse</h2>
+            <ul id="ereignisse" class="ereignisse"></ul>
+        </section>
+    </aside>
+</main>
+
+<div id="meldung" class="meldung" role="status" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Lektion 13, Aufgabe 2 – Layout mit CSS Grid und Flexbox */
+:root {
+    --primaer: #3d7a26;
+    --text: #1f2a2e;
+    --hell: #f4f6f5;
+    --abstand: 1rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: var(--text);
+    background: var(--hell);
+    /* Seitenraster: Kopf oben, Inhalt + Seitenleiste, Fuß unten */
+    display: grid;
+    grid-template-areas:
+        "kopf kopf"
+        "inhalt seite"
+        "fuss fuss";
+    grid-template-columns: 1fr 260px;
+    min-height: 100vh;
+}
+
+.seitenkopf { grid-area: kopf; display: flex; justify-content: space-between; align-items: center;
+              padding: var(--abstand) 2rem; background: var(--text); color: white; }
+.seitenkopf ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.seitenkopf a { color: white; text-decoration: none; }
+.seitenkopf a:hover { text-decoration: underline; }
+
+.inhalt { grid-area: inhalt; padding: 2rem; }
+.seitenleiste { grid-area: seite; padding: 2rem 1rem; background: white; }
+.fuss { grid-area: fuss; text-align: center; padding: var(--abstand); background: #e3e7e5; }
+
+/* Karten nebeneinander, brechen automatisch um */
+.karten { display: flex; flex-wrap: wrap; gap: var(--abstand); }
+.karte { flex: 1 1 200px; background: white; padding: var(--abstand); border-radius: 10px;
+         box-shadow: 0 1px 3px rgba(0, 0, 0, .1); transition: transform .15s; }
+.karte:hover { transform: translateY(-3px); }
+.karte h3 { margin-top: 0; color: var(--primaer); }
+.autor { font-style: italic; color: #6b7a80; }
+
+button { background: var(--primaer); color: white; border: 0; padding: .4rem .8rem; border-radius: 6px; cursor: pointer; }
+input { padding: .4rem; border: 1px solid #cfd8d3; border-radius: 6px; }
+
+/* Responsiv: unter 800px alles untereinander */
+@media (max-width: 800px) {
+    body {
+        grid-template-areas: "kopf" "inhalt" "seite" "fuss";
+        grid-template-columns: 1fr;
+    }
+}

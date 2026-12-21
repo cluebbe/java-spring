@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lektion 13 – Stadtbibliothek</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Lektion 13, Aufgabe 1: semantische HTML-Struktur -->
+<header class="seitenkopf">
+    <h1>Stadtbibliothek</h1>
+    <nav aria-label="Hauptnavigation">
+        <ul>
+            <li><a href="#neu">Neuheiten</a></li>
+            <li><a href="#tipps">Lesetipps</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="inhalt">
+    <section id="neu">
+        <h2>Neuheiten</h2>
+        <div class="karten">
+            <article class="karte">
+                <h3>Clean Code</h3>
+                <p class="autor">Robert C. Martin</p>
+                <p>Ein Klassiker über lesbaren, wartbaren Code.</p>
+            </article>
+            <article class="karte">
+                <h3>Effective Java</h3>
+                <p class="autor">Joshua Bloch</p>
+                <p>Best Practices für die Java-Plattform.</p>
+            </article>
+            <article class="karte">
+                <h3>Spring in Action</h3>
+                <p class="autor">Craig Walls</p>
+                <p>Praxisnaher Einstieg in Spring und Spring Boot.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Aufgabe 3: Interaktion mit JavaScript -->
+    <section id="tipps">
+        <h2>Lesetipps</h2>
+        <form id="tipp-formular">
+            <label for="tipp">Ihr Tipp:</label>
+            <input id="tipp" placeholder="Buchtitel" required>
+            <button type="submit">Hinzufügen</button>
+        </form>
+        <p id="zaehler">0 Tipps</p>
+        <ul id="tipp-liste"></ul>
+    </section>
+</main>
+
+<aside class="seitenleiste">
+    <h2>Öffnungszeiten</h2>
+    <dl>
+        <dt>Mo–Fr</dt><dd>9–19 Uhr</dd>
+        <dt>Sa</dt><dd>10–14 Uhr</dd>
+    </dl>
+</aside>
+
+<footer id="kontakt" class="fuss">
+    <p>Stadtbibliothek · Musterstraße 1 · 12345 Musterstadt</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

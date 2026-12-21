@@ -1,0 +1,96 @@
+/* Lektion 13/14 – Basis-Styles für die Bibliotheks-Oberfläche */
+:root {
+    --gruen: #3d7a26;
+    --gruen-hell: #e8f3e2;
+    --dunkel: #1f2a2e;
+    --grau: #6b7a80;
+    --rot: #b3261e;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--dunkel);
+    background: #f4f6f5;
+}
+
+.kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--dunkel);
+    color: white;
+}
+.kopf h1 { margin: 0; font-size: 1.4rem; }
+.kopf nav a { color: white; margin-left: 1.5rem; text-decoration: none; opacity: .8; }
+.kopf nav a[aria-current="page"], .kopf nav a:hover { opacity: 1; text-decoration: underline; }
+
+/* Zweispaltiges Layout mit CSS Grid; auf schmalen Bildschirmen untereinander */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+}
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+}
+
+.spalte { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.karte {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+.karte h2 { margin-top: 0; font-size: 1.15rem; }
+
+.zeile { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #e3e7e5; }
+th { color: var(--grau); font-weight: 600; font-size: .85rem; text-transform: uppercase; }
+
+.status { padding: .15rem .5rem; border-radius: 999px; font-size: .8rem; }
+.status.frei { background: var(--gruen-hell); color: var(--gruen); }
+.status.weg { background: #fbe9e7; color: var(--rot); }
+
+button {
+    background: var(--gruen);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: .45rem .9rem;
+    cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button:disabled { background: #b9c3be; cursor: default; }
+button.sekundaer { background: white; color: var(--dunkel); border: 1px solid #cfd8d3; }
+button.gefahr { background: var(--rot); }
+
+input, select { padding: .45rem; border: 1px solid #cfd8d3; border-radius: 6px; font: inherit; }
+
+.formular { display: flex; flex-direction: column; gap: .6rem; }
+.formular label { display: flex; flex-direction: column; font-size: .9rem; gap: .2rem; }
+
+.suche { display: flex; gap: .5rem; }
+.seiten { display: flex; gap: 1rem; align-items: center; justify-content: flex-end; margin-top: 1rem; }
+
+.ereignisse { list-style: none; padding: 0; margin: 0; max-height: 260px; overflow-y: auto; font-size: .9rem; }
+.ereignisse li { padding: .35rem 0; border-bottom: 1px dashed #e3e7e5; }
+
+.meldung {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: var(--dunkel); color: white; padding: .75rem 1.25rem; border-radius: var(--radius);
+}
+.meldung.fehler { background: var(--rot); }
+
+/* Chat */
+.chat { max-width: 700px; margin: 1.5rem auto; }
+.verlauf { height: 360px; overflow-y: auto; border: 1px solid #e3e7e5; border-radius: 6px; padding: .5rem; margin-bottom: .75rem; }
+.verlauf p { margin: .25rem 0; }
