@@ -13,7 +13,9 @@
 - Sie manipulieren das DOM mit JavaScript und reagieren auf Events.
 - Sie kennen den Unterschied zwischen JavaScript und TypeScript und haben einen ersten Eindruck von React/Angular.
 
-Arbeitsordner: Übernehmen Sie [`index.html`](../code/frontend-basics/index.html) und [`style.css`](../code/frontend-basics/style.css) aus der Musterlösung, sehen Sie sich Struktur und Layout kurz an und legen Sie daneben eine leere `script.js` an. (Wer Aufgabe 1 und 2 selbst bearbeitet, startet mit leeren Dateien.) Öffnen Sie die Datei direkt im Browser oder z. B. mit der VS-Code-Erweiterung „Live Server“.
+Arbeitsordner: Übernehmen Sie [`index.html`](../code/frontend-basics/index.html) und [`style.css`](../code/frontend-basics/style.css) aus der Musterlösung, sehen Sie sich Struktur und Layout kurz an und legen Sie daneben eine leere `script.js` an. (Wer Aufgabe 1 und 2 selbst bearbeitet, startet mit leeren Dateien.)
+
+Öffnen Sie `index.html` direkt im Browser (Doppelklick). In IntelliJ geht es auch über die Browser-Symbole oben rechts im Editor. Öffnen Sie die Datei direkt im Browser oder z. B. mit der VS-Code-Erweiterung „Live Server“.
 
 ---
 
