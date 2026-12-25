@@ -34,6 +34,19 @@ git --version
 
 Falls `mvn` fehlt: Die IDE (IntelliJ IDEA, Eclipse, VS Code mit „Extension Pack for Java“) bringt meist ein eigenes Maven mit. Alternativ kann der Maven Wrapper (`./mvnw`) eines Projekts genutzt werden.
 
+> **Typischer Fehler: falsche Java-Version**
+>
+> ```
+> java.lang.UnsupportedClassVersionError: ... has been compiled by a more recent version of the Java Runtime
+> (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0
+> ```
+>
+> **Ursache:** Der Code wurde für Java 25 kompiliert (Class-File-Version 69), läuft aber auf einer älteren Java-Version (65 = Java 21, 61 = Java 17).
+>
+> **Lösung:** Die Schulung braucht JDK 25.
+> - Terminal: `java -version` und `mvn -version` müssen beide Java 25 zeigen. Sonst `JAVA_HOME` auf das JDK-25-Verzeichnis setzen und dessen `bin`-Ordner im `PATH` nach vorne stellen. Unter macOS z. B.: `export JAVA_HOME=$(/usr/libexec/java_home -v 25)`
+> - IDE: Wählen Sie für das Projekt JDK 25 aus, auch für den Maven-Build.
+
 ## Aufgabe 2 – Erstes Maven-Projekt
 
 1. Legen Sie ein neues Maven-Projekt an:
