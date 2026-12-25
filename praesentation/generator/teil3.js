@@ -435,7 +435,7 @@ config/`, codeSize: 13 },
 
   await E.compare({
     titel: 'KI-Assistenten: Do\'s und Don\'ts',
-    links: { icon: 'FaCircleCheck', h: 'Do', items: ['Für Boilerplate, Tests, Regex, Doku und Erklärungen nutzen', 'Kontext geben: Versionen (Spring Boot 4, Java 21), Konventionen', 'Jeden Vorschlag lesen, verstehen, testen und reviewen', 'Kleine, überprüfbare Schritte anfordern', 'Freigegebene Tools mit Firmenvertrag nutzen'] },
+    links: { icon: 'FaCircleCheck', h: 'Do', items: ['Für Boilerplate, Tests, Regex, Doku und Erklärungen nutzen', 'Kontext geben: Versionen (Spring Boot 4, Java 25), Konventionen', 'Jeden Vorschlag lesen, verstehen, testen und reviewen', 'Kleine, überprüfbare Schritte anfordern', 'Freigegebene Tools mit Firmenvertrag nutzen'] },
     rechts: { icon: 'FaCircleXmark', h: 'Don\'t', items: ['Keine Secrets, Kunden- oder personenbezogenen Daten eingeben', 'Code nicht blind übernehmen – KIs erfinden auch APIs', 'Sicherheitskritisches (Auth, SQL, Krypto) nicht ungeprüft übernehmen', 'Lizenzen und Herkunft nicht ignorieren', 'Das eigene Lernen nicht auslagern'] },
   });
 

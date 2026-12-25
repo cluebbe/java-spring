@@ -132,7 +132,7 @@ public List<BuchDto> nachAutor(@RequestParam @Size(min = 2, max = 100) String au
 
 1. KI als Pair-Programmer für Boilerplate, Tests, Regex, Doku und Erklärungen nutzen
 2. Jeden generierten Code **lesen, verstehen, testen** und reviewen wie Code von Kollegen
-3. Kontext geben: Projektkonventionen, Versionen (z. B. „Spring Boot 4, Java 21“), vorhandene Klassen
+3. Kontext geben: Projektkonventionen, Versionen (z. B. „Spring Boot 4, Java 25“), vorhandene Klassen
 4. Kleine, überprüfbare Schritte anfordern und Tests zuerst generieren lassen
 5. Firmenrichtlinien beachten: freigegebene Tools und Enterprise-Konten mit Datenschutzvereinbarung
 

@@ -11,3 +11,6 @@ logs/
 *.iml
 .vscode/
 .DS_Store
+
+# Office-Sperrdateien
+~$*

@@ -8,7 +8,7 @@ module.exports = async function teil1() {
   await E.titleSlide({
     titel: 'Java/Spring Fullstack',
     untertitel: 'Von den Grundlagen über Spring und SQL bis hin zu REST & Frontend',
-    meta: '4-Tage-Schulung · Java 21 · Spring Boot 4 · H2/SQL · REST · WebSockets · HTML/CSS/JS',
+    meta: '4-Tage-Schulung · Java 25 · Spring Boot 4 · H2/SQL · REST · WebSockets · HTML/CSS/JS',
     notes: 'Begrüßung. Organisatorisches: Zeiten 09:00–16:00, Pausen (Kaffee ca. 10:30 und 14:30, Mittag ca. 12:00–13:00), Remote-Zugang, Unterlagen im Ordner uebungen/ und code/.',
   });
 
@@ -53,13 +53,13 @@ module.exports = async function teil1() {
   // ------------------------------------------------------------ Lektion 1
   await E.chapter({
     nr: 1, tag: 1, titel: 'Einführung, Kennenlernen, IDE-Setup', icon: 'FaLaptopCode',
-    ziele: ['Entwicklungsumgebung mit JDK 21, IDE und Maven einrichten', 'Vorhandene Kenntnisse einordnen', 'Ein Maven-Projekt anlegen, bauen und starten'],
+    ziele: ['Entwicklungsumgebung mit JDK 25, IDE und Maven einrichten', 'Vorhandene Kenntnisse einordnen', 'Ein Maven-Projekt anlegen, bauen und starten'],
   });
 
   await E.cards({
     titel: 'Unser Werkzeugkasten',
     karten: [
-      { icon: 'FaJava', h: 'JDK 21 (LTS)', t: 'Compiler javac, Laufzeit java, Werkzeuge jshell, javap. Long-Term-Support bis mindestens 2029.' },
+      { icon: 'FaJava', h: 'JDK 25 (LTS)', t: 'Compiler javac, Laufzeit java, Werkzeuge jshell, javap. Aktuelle Long-Term-Support-Version (seit September 2025).' },
       { icon: 'FaLaptopCode', h: 'IDE', t: 'IntelliJ IDEA, Eclipse oder VS Code mit Java-Extensions: Autovervollständigung, Refactoring, Debugger.' },
       { icon: 'FaBoxOpen', h: 'Maven', t: 'Build-Werkzeug: Abhängigkeiten, Kompilieren, Testen, Paketieren – gesteuert über die pom.xml.' },
       { icon: 'FaCodeBranch', h: 'Git', t: 'Versionsverwaltung für Code und Übungen. Kleine Commits, aussagekräftige Messages.' },
@@ -86,7 +86,7 @@ module.exports = async function teil1() {
   <version>1.0.0-SNAPSHOT</version>
 
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -99,7 +99,7 @@ module.exports = async function teil1() {
 
   await E.uebung({
     nr: 1, titel: 'Setup prüfen und erstes Maven-Projekt', dauer: '30 min', datei: 'uebungen/01-einfuehrung-ide-setup.md',
-    aufgaben: ['java -version, mvn -version, git --version prüfen', 'Maven-Projekt hello-maven anlegen, Java 21 einstellen', 'HelloMaven: Gruß, Java-Version, Anzahl Argumente ausgeben', 'Aus der IDE und über Maven starten', 'Optional: Maven-Phasen und target/ beobachten'],
+    aufgaben: ['java -version, mvn -version, git --version prüfen', 'Maven-Projekt hello-maven anlegen, Java 25 einstellen', 'HelloMaven: Gruß, Java-Version, Anzahl Argumente ausgeben', 'Aus der IDE und über Maven starten', 'Optional: Maven-Phasen und target/ beobachten'],
   });
 
   // ------------------------------------------------------------ Lektion 2
@@ -540,14 +540,14 @@ public class HelloController {
       { icon: 'FaServer', h: 'Eingebetteter Server', t: 'Tomcat steckt im JAR – java -jar app.jar genügt.' },
       { icon: 'FaPenToSquare', h: 'Externe Konfiguration', t: 'application.properties oder .yml, Profile, Umgebungsvariablen.' },
     ],
-    notes: 'Spring Boot 4 (seit Ende 2025) basiert auf Spring Framework 7, Jakarta EE 11 und Jackson 3; Mindestversion Java 17, wir nutzen Java 21.',
+    notes: 'Spring Boot 4 (seit Ende 2025) basiert auf Spring Framework 7, Jakarta EE 11 und Jackson 3; Mindestversion Java 17, wir nutzen die aktuelle LTS-Version Java 25. Viele Firmenprojekte laufen noch auf 17 oder 21; der Code der Schulung nutzt nur Sprachmittel, die es schon in Java 21 gibt.',
   });
 
   E.bulletsCode({
     titel: 'Spring Initializr und Hauptklasse',
     punkte: [
       '**start.spring.io** oder direkt in der IDE',
-      'Maven, Java 21, Spring Boot 4.2.x',
+      'Maven, Java 25, Spring Boot 4.2.x',
       'Dependencies: Spring Web, DevTools (später: JPA, H2, Validation, WebSocket)',
       '**@SpringBootApplication** = @Configuration + @EnableAutoConfiguration + @ComponentScan',
       'Der Component Scan startet beim **Paket der Hauptklasse** – alle Klassen darunter ablegen',

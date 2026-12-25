@@ -8,7 +8,7 @@
 
 ## Lernziele
 
-- Sie haben eine lauffähige Entwicklungsumgebung (JDK 21, IDE, Maven).
+- Sie haben eine lauffähige Entwicklungsumgebung (JDK 25, IDE, Maven).
 - Sie können ein Maven-Projekt anlegen, bauen und starten.
 - Sie kennen den Aufbau eines Maven-Projekts und die Rolle der `pom.xml`.
 
@@ -43,7 +43,7 @@ Falls `mvn` fehlt: Die IDE (IntelliJ IDEA, Eclipse, VS Code mit „Extension Pac
      mvn archetype:generate -DgroupId=de.schulung -DartifactId=hello-maven \
          -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
      ```
-2. Stellen Sie in der `pom.xml` die Java-Version auf 21 ein (`maven.compiler.release`).
+2. Stellen Sie in der `pom.xml` die Java-Version auf 25 ein (`maven.compiler.release`).
 3. Schreiben Sie eine Klasse `de.schulung.hello.HelloMaven`. Sie soll ausgeben:
    - einen Gruß mit dem Benutzernamen (`System.getProperty("user.name")`)
    - die laufende Java-Version (`System.getProperty("java.version")`)
@@ -81,7 +81,7 @@ Vollständiges Projekt: [`code/01-hello-maven`](../code/01-hello-maven)
 
 ```xml
 <properties>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 </properties>
 ```

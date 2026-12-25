@@ -41,7 +41,7 @@ Erzeugen Sie auf <https://start.spring.io> (oder in der IDE) ein Projekt:
 | Spring Boot | 4.2.x (aktuelle stabile Version) |
 | Group / Artifact | `de.schulung` / `bibliothek-api` |
 | Package name | `de.schulung.bibliothek` |
-| Java | 21 |
+| Java | 25 |
 | Dependencies | **Spring Web**, Spring Boot DevTools |
 
 Entpacken und in der IDE öffnen. Starten Sie die Anwendung über die Hauptklasse und mit `./mvnw spring-boot:run`.

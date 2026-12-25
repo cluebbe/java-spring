@@ -3,7 +3,7 @@
 4-Tage-Schulung:
 von den Java-Grundlagen über Spring, SQL und REST bis zum Frontend.
 
-**Technikstand:** Java 21 (LTS), Spring Boot 4.2, Spring Data JPA, H2, springdoc-openapi 3.2,
+**Technikstand:** Java 25 (LTS), Spring Boot 4.2, Spring Data JPA, H2, springdoc-openapi 3.2,
 JUnit 5/6 + Mockito, HTML/CSS/JavaScript (Ausblick TypeScript/React).
 
 ## Inhalt
