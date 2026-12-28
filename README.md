@@ -11,7 +11,6 @@ JUnit 5/6 + Mockito, HTML/CSS/JavaScript (Ausblick TypeScript/React).
 ```
 praesentation/
   Java-Spring-Fullstack.pptx   Folien (107 Folien, ein Abschnitt pro Lektion, Sprechernotizen)
-  generator/                   Quellcode der Folien (pptxgenjs) – npm install && npm run build
 uebungen/
   01-…md bis 18-…md            Übungsaufgaben je Lektion, jeweils mit Lösungen
 code/
