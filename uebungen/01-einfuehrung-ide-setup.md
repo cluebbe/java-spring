@@ -63,7 +63,11 @@ Falls `mvn` fehlt: Die IDE (IntelliJ IDEA, Eclipse, VS Code mit „Extension Pac
    - einen Gruß mit dem Benutzernamen (`System.getProperty("user.name")`)
    - die laufende Java-Version (`System.getProperty("java.version")`)
    - die Anzahl der übergebenen Programmargumente
-4. Starten Sie das Programm aus der IDE **und** über Maven.
+4. Starten Sie das Programm aus der IDE **und** über Maven. Für Maven müssen Sie die Hauptklasse angeben, sonst bricht der Aufruf mit „The parameter 'mainClass' is missing or invalid“ ab:
+   ```bash
+   mvn compile exec:java -Dexec.mainClass=de.schulung.hello.HelloMaven
+   mvn compile exec:java -Dexec.mainClass=de.schulung.hello.HelloMaven -Dexec.args="a b c"
+   ```
 
 ## Aufgabe 3 – Maven verstehen · optional
 
@@ -118,7 +122,33 @@ public class HelloMaven {
 }
 ```
 
-Start über Maven (das Projekt konfiguriert dafür das `exec-maven-plugin`):
+Start über Maven, mit Angabe der Hauptklasse:
+
+```bash
+mvn compile exec:java -Dexec.mainClass=de.schulung.hello.HelloMaven -Dexec.args="a b c"
+```
+
+Bequemer: Die Hauptklasse einmal in der `pom.xml` eintragen. Der Block gehört in `<build>`, vor `<pluginManagement>`:
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.8.0</version>
+            <configuration>
+                <mainClass>de.schulung.hello.HelloMaven</mainClass>
+            </configuration>
+        </plugin>
+    </plugins>
+    <pluginManagement>
+        ...
+    </pluginManagement>
+</build>
+```
+
+Danach genügt `mvn compile exec:java`, mit Argumenten `mvn compile exec:java -Dexec.args="a b c"`. Die Musterlösung [`code/01-hello-maven`](../code/01-hello-maven) ist so konfiguriert:
 
 ```bash
 cd code/01-hello-maven
