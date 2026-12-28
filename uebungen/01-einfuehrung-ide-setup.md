@@ -81,6 +81,7 @@ Beantworten Sie:
 - b) Was ist der Unterschied zwischen `compile` und `package`?
 - c) Was steht in `groupId`, `artifactId` und `version`?
 - d) Wo speichert Maven heruntergeladene Bibliotheken?
+- e) Vergleichen Sie Ihre erzeugte `pom.xml` mit der Folie „Maven: Projektstruktur und pom.xml“: Was ist gleich, was kommt dazu? Wozu dienen `dependencyManagement` und `pluginManagement`?
 
 ## Bonus – IDE-Produktivität
 
@@ -131,9 +132,14 @@ mvn compile exec:java -Dexec.args="a b c"   # mit Argumenten
 |---|---|
 | `mvn clean` | löscht `target/` |
 | `mvn compile` | übersetzt `src/main/java` nach `target/classes` |
-| `mvn package` | compile + Tests (`test`) + JAR in `target/hello-maven-1.0.0-SNAPSHOT.jar` |
+| `mvn package` | compile + Tests (`test`) + JAR in `target/hello-maven-1.0-SNAPSHOT.jar` |
 
 - a) `src/main/java` (Code), `src/main/resources` (Konfiguration), `src/test/java` (Tests).
 - b) `package` durchläuft alle vorherigen Phasen des Lebenszyklus (validate → compile → test → package) und erzeugt zusätzlich das Artefakt.
 - c) Die **Koordinaten** des Projekts: Organisation (`de.schulung`), Projektname (`hello-maven`), Version. `-SNAPSHOT` bedeutet „Entwicklungsstand, noch nicht freigegeben“.
 - d) Im lokalen Repository `~/.m2/repository`.
+- e) **Gleich:** Koordinaten, `properties` (Java-Version, Encoding) und die Testabhängigkeit. **Dazu kommen:**
+  - `name` und `url`: reine Beschreibung, für den Build ohne Bedeutung. Die `url` mit „FIXME“ kann man löschen.
+  - `dependencyManagement` importiert die **JUnit-BOM** (Bill of Materials). Sie legt die Versionen aller JUnit-Teile an einer Stelle fest. Deshalb stehen bei `junit-jupiter-api` und `junit-jupiter-params` keine Versionen.
+  - `pluginManagement` legt die **Versionen der Maven-Plugins** fest (clean, compiler, surefire, jar …). Ohne diese Angaben nimmt Maven die Standardversionen, die in der jeweiligen Maven-Version eingebaut sind. Mit festen Versionen baut das Projekt auf jedem Rechner gleich.
+  - Spring-Boot-Projekte (ab Lektion 6) erben all das von `spring-boot-starter-parent`, deshalb ist ihre `pom.xml` kürzer.

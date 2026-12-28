@@ -76,14 +76,18 @@ module.exports = async function teil1() {
       { t: 'src/test/java – Tests', sub: true },
       '**Koordinaten:** groupId, artifactId, version',
       '**Abhängigkeiten** werden aus Maven Central geladen und in ~/.m2 gecacht',
-      '**Lebenszyklus:** validate → compile → test → package → install',
+      '**Lebenszyklus:** in Maven eingebaut, steht nicht in der pom.xml',
+      { t: 'validate → compile → test → package → verify → install → deploy', sub: true },
+      { t: 'mvn package führt alle Phasen bis package aus', sub: true },
     ],
-    label: 'pom.xml',
+    label: 'pom.xml (Kern, gekürzt)',
     code: `<project>
   <modelVersion>4.0.0</modelVersion>
   <groupId>de.schulung</groupId>
   <artifactId>hello-maven</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>1.0-SNAPSHOT</version>
+  <!-- jar: legt die Plugins je Phase fest -->
+  <packaging>jar</packaging>
 
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
@@ -91,10 +95,18 @@ module.exports = async function teil1() {
   </properties>
 
   <dependencies>
-    <!-- z. B. JUnit für Tests -->
+    <!-- Version kommt aus der JUnit-BOM -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
+
+  <!-- Kein <build>-Block nötig: Lebenszyklus -->
+  <!-- und Standard-Plugins bringt Maven mit -->
 </project>`,
-    notes: 'mvn clean package live zeigen; target/-Ordner erklären. Hinweis auf Maven Wrapper (./mvnw) in Spring-Projekten.',
+    notes: 'mvn clean package live zeigen; target/-Ordner erklären. Hinweis auf Maven Wrapper (./mvnw) in Spring-Projekten. Die Folie zeigt nur den Kern. Danach die vom Archetype erzeugte pom.xml (ca. 90 Zeilen) live öffnen und die Zusatzteile erklären: name/url sind nur Beschreibung; dependencyManagement importiert die JUnit-BOM, die die Versionen aller JUnit-Teile zentral festlegt; pluginManagement legt die Plugin-Versionen fest, damit der Build überall gleich läuft (sonst nimmt Maven seine eingebauten Standardversionen).',
   });
 
   await E.uebung({
