@@ -9,7 +9,6 @@ logs/
 # IDE / Betriebssystem
 .idea/
 *.iml
-.vscode/
 .DS_Store
 
 # Office-Sperrdateien

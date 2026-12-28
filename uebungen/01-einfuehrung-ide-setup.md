@@ -31,7 +31,7 @@ java -version
 mvn -version
 ```
 
-Falls `mvn` fehlt: Die IDE (IntelliJ IDEA, Eclipse, VS Code mit „Extension Pack for Java“) bringt meist ein eigenes Maven mit. Alternativ kann der Maven Wrapper (`./mvnw`) eines Projekts genutzt werden.
+Falls `mvn` fehlt: Die IDE (IntelliJ IDEA oder Eclipse) bringt meist ein eigenes Maven mit. Alternativ kann der Maven Wrapper (`./mvnw`) eines Projekts genutzt werden.
 
 > **Typischer Fehler: falsche Java-Version**
 >
@@ -172,3 +172,22 @@ mvn compile exec:java -Dexec.args="a b c"   # mit Argumenten
   - `dependencyManagement` importiert die **JUnit-BOM** (Bill of Materials). Sie legt die Versionen aller JUnit-Teile an einer Stelle fest. Deshalb stehen bei `junit-jupiter-api` und `junit-jupiter-params` keine Versionen.
   - `pluginManagement` legt die **Versionen der Maven-Plugins** fest (clean, compiler, surefire, jar …). Ohne diese Angaben nimmt Maven die Standardversionen, die in der jeweiligen Maven-Version eingebaut sind. Mit festen Versionen baut das Projekt auf jedem Rechner gleich.
   - Spring-Boot-Projekte (ab Lektion 6) erben all das von `spring-boot-starter-parent`, deshalb ist ihre `pom.xml` kürzer.
+
+### Lösung Bonus
+
+Standard-Tastenkürzel (macOS / Windows und Linux). Je nach Version und eingestellter Tastaturbelegung („Keymap“) können sie abweichen. Sicher finden Sie jede Aktion über die Suche nach Aktionen: IntelliJ **⌘⇧A** / **Ctrl+Shift+A**, Eclipse **⌘3** / **Ctrl+3**.
+
+| Aktion | IntelliJ IDEA | Eclipse |
+|---|---|---|
+| Klasse suchen | ⌘O / Ctrl+N | ⌘⇧T / Ctrl+Shift+T |
+| Code formatieren | ⌘⌥L / Ctrl+Alt+L | ⌘⇧F / Ctrl+Shift+F |
+| Umbenennen | ⇧F6 / Shift+F6 | ⌥⌘R / Alt+Shift+R |
+| Methode extrahieren | ⌘⌥M / Ctrl+Alt+M | ⌥⌘M / Alt+Shift+M |
+| Programm starten | ⌃R / Shift+F10 (zuletzt gestartet) | ⇧⌘F11 / Ctrl+F11 |
+| Debugger starten | ⌃D / Shift+F9 (zuletzt gestartet) | ⌘F11 / F11 |
+
+Die aktuelle Klasse mit `main` startet IntelliJ mit ⌃⇧R / Ctrl+Shift+F10 (Debug: ⌃⇧D). Am einfachsten geht es über das grüne ▶ neben der `main`-Methode.
+
+**Live-Template `sout`:**
+- **IntelliJ:** Es gibt `sout` schon. `sout` tippen und ↩ oder Tab drücken. Eigene Vorlagen legen Sie unter *Settings → Editor → Live Templates* an, dort finden Sie auch die vorhandenen (`main`, `fori`, `soutv` …).
+- **Eclipse:** Die eingebaute Vorlage heißt `syso`, ausgelöst mit Ctrl+Space. Unter *Preferences → Java → Editor → Templates* können Sie mit *New…* eine Vorlage `sout` mit dem Muster `System.out.println(${cursor});` anlegen.
