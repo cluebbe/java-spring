@@ -29,7 +29,6 @@ Notieren Sie für sich (2 Minuten), danach kurze Runde:
 ```bash
 java -version
 mvn -version
-git --version
 ```
 
 Falls `mvn` fehlt: Die IDE (IntelliJ IDEA, Eclipse, VS Code mit „Extension Pack for Java“) bringt meist ein eigenes Maven mit. Alternativ kann der Maven Wrapper (`./mvnw`) eines Projekts genutzt werden.
