@@ -106,9 +106,49 @@ public class Buch {
 }
 ```
 
+`BuchDemo` (aus `BuchDemo.java`, ohne Paketzeile und Kommentar):
+
 ```java
-System.out.printf("%-25s %5d Seiten, dick? %b%n", b3.getTitel(), b3.getSeiten(), b3.istDick());
+public class BuchDemo {
+
+    public static void main(String[] args) {
+        Buch b1 = new Buch("978-3-16-148410-0", "Clean Code", "Robert C. Martin", 464);
+        Buch b2 = new Buch("978-0-13-468599-1", "Effective Java", "Joshua Bloch", 412);
+        Buch b3 = new Buch("978-1-61729-875-7", "Spring in Action", "Craig Walls", 520);
+
+        System.out.println(b1);
+        System.out.println(b2);
+        System.out.println(b3);
+
+        b1.setTitel("Clean Code (2. Auflage)");
+        System.out.println("Nach Umbenennung: " + b1.getTitel());
+
+        System.out.printf("%-25s %5d Seiten, dick? %b%n", b3.getTitel(), b3.getSeiten(), b3.istDick());
+
+        try {
+            new Buch("000", "Leeres Buch", "Niemand", 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fehler abgefangen: " + e.getMessage());
+        }
+    }
+}
 ```
+
+Ausgabe:
+
+```
+Buch[978-3-16-148410-0, "Clean Code" von Robert C. Martin, 464 S.]
+Buch[978-0-13-468599-1, "Effective Java" von Joshua Bloch, 412 S.]
+Buch[978-1-61729-875-7, "Spring in Action" von Craig Walls, 520 S.]
+Nach Umbenennung: Clean Code (2. Auflage)
+Spring in Action            520 Seiten, dick? true
+Fehler abgefangen: Seitenzahl muss positiv sein: 0
+```
+
+- `System.out.println(b1)` ruft automatisch `toString()` auf.
+- `BuchDemo` darf `istDick()` aufrufen, weil beide Klassen im selben Paket liegen. Aus einem anderen Paket ginge das nicht.
+- `printf`: `%-25s` = Text linksbündig auf 25 Zeichen, `%5d` = Ganzzahl rechtsbündig auf 5 Stellen, `%b` = boolean, `%n` = Zeilenumbruch.
+- Der Konstruktor wirft die Exception, bevor ein Objekt entsteht. Das „leere Buch“ existiert also nie.
 
 ### Lösung Aufgabe 3
 
