@@ -50,13 +50,15 @@ Falls `mvn` fehlt: Die IDE (IntelliJ IDEA, Eclipse, VS Code mit „Extension Pac
 ## Aufgabe 2 – Erstes Maven-Projekt
 
 1. Legen Sie ein neues Maven-Projekt an:
-   - IntelliJ: *File → New → Project → Maven Archetype* (`maven-archetype-quickstart`) **oder**
+   - IntelliJ: *File → New → Project → Maven Archetype* (`maven-archetype-quickstart`, Version **1.5**) **oder**
    - Terminal:
      ```bash
      mvn archetype:generate -DgroupId=de.schulung -DartifactId=hello-maven \
-         -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+         -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 \
+         -DinteractiveMode=false
      ```
-2. Stellen Sie in der `pom.xml` die Java-Version auf 25 ein (`maven.compiler.release`).
+   - Wichtig: Geben Sie die Version 1.5 der Vorlage an. Ohne Angabe nimmt Maven eine sehr alte Vorlage mit JUnit 3.8.1, und `mvn package` bricht mit „The used JUnit Version 3.8.1 is not supported anymore“ ab.
+2. Die Vorlage trägt Java 17 ein. Stellen Sie in der `pom.xml` die Java-Version auf 25 um (`maven.compiler.release`).
 3. Schreiben Sie eine Klasse `de.schulung.hello.HelloMaven`. Sie soll ausgeben:
    - einen Gruß mit dem Benutzernamen (`System.getProperty("user.name")`)
    - die laufende Java-Version (`System.getProperty("java.version")`)
