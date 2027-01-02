@@ -40,6 +40,22 @@ public class BibliothekKonsole {
         }
     }
 
+    /** Bonus: Teilstring im Titel suchen, Groß-/Kleinschreibung egal. */
+    public int suchen(String suchtext) {
+        String gesucht = suchtext.trim().toLowerCase();
+        int treffer = 0;
+        for (int i = 0; i < anzahl; i++) {
+            if (medien[i].getTitel().toLowerCase().contains(gesucht)) {
+                System.out.println(medien[i]);
+                treffer++;
+            }
+        }
+        if (treffer == 0) {
+            System.out.println("(keine Treffer)");
+        }
+        return treffer;
+    }
+
     public static void main(String[] args) {
         BibliothekKonsole bib = new BibliothekKonsole();
         bib.hinzufuegen("Clean Code");
@@ -49,7 +65,7 @@ public class BibliothekKonsole {
             boolean laeuft = true;
             while (laeuft) {
                 System.out.println();
-                System.out.println("1) Auflisten  2) Hinzufügen  3) Ausleihen  4) Zurückgeben  0) Ende");
+                System.out.println("1) Auflisten  2) Hinzufügen  3) Ausleihen  4) Zurückgeben  5) Suchen  0) Ende");
                 System.out.print("> ");
                 String eingabe = scanner.nextLine().trim();
 
@@ -70,6 +86,10 @@ public class BibliothekKonsole {
                         } else {
                             System.out.println(m.zurueckgeben() ? "Zurückgegeben: " + m.getTitel() : "War nicht ausgeliehen!");
                         }
+                    }
+                    case "5" -> {
+                        System.out.print("Suchtext: ");
+                        bib.suchen(scanner.nextLine());
                     }
                     case "0" -> laeuft = false;
                     default -> System.out.println("Unbekannte Auswahl: " + eingabe);

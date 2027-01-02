@@ -46,3 +46,10 @@ JOIN ueb_mitglied m ON m.id = a.mitglied_id
 GROUP BY m.id, m.name
 ORDER BY anzahl DESC
 LIMIT 1;
+
+-- 9b) Variante ohne LIMIT: zeigt bei Gleichstand ALLE Mitglieder mit den meisten Ausleihen
+SELECT m.name, COUNT(*) AS anzahl
+FROM ueb_ausleihe a
+JOIN ueb_mitglied m ON m.id = a.mitglied_id
+GROUP BY m.id, m.name
+HAVING COUNT(*) = (SELECT MAX(c) FROM (SELECT COUNT(*) AS c FROM ueb_ausleihe GROUP BY mitglied_id) t);

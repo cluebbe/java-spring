@@ -136,6 +136,52 @@ async function ausleihen(buch) {
         const a = await api('/ausleihen', { method: 'POST', body: JSON.stringify({ buchId: buch.id, mitglied }) });
         meldung(`Ausgeliehen bis ${a.faelligAm}`);
         await ladeBuecher();
+        await ladeAusleihen();
+    } catch (e) {
+        meldung(e.message, true);
+    }
+}
+
+// ---------- Offene Ausleihen und Verlängern (Lektion 18) ----------
+
+async function ladeAusleihen() {
+    const ausleihen = await api('/ausleihen');
+    const liste = document.querySelector('#ausleihen');
+    liste.replaceChildren();
+    if (ausleihen.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'keine offenen Ausleihen';
+        liste.append(li);
+        return;
+    }
+    for (const a of ausleihen) {
+        const li = document.createElement('li');
+
+        const text = document.createElement('span');
+        text.textContent = `${a.buchTitel} – ${a.mitglied}, fällig ${a.faelligAm}`;
+        if (a.ueberfaellig) {
+            const badge = document.createElement('span');
+            badge.className = 'status weg';
+            badge.textContent = 'überfällig';
+            text.append(badge);
+        }
+
+        const knopf = document.createElement('button');
+        knopf.textContent = 'Verlängern';
+        // Nur einmal und nur, wenn noch nicht überfällig – der Server prüft das trotzdem selbst.
+        knopf.disabled = a.ueberfaellig || a.verlaengerungen >= 1;
+        knopf.addEventListener('click', () => verlaengern(a));
+
+        li.append(text, knopf);
+        liste.append(li);
+    }
+}
+
+async function verlaengern(ausleihe) {
+    try {
+        const a = await api(`/ausleihen/${ausleihe.id}/verlaengerung`, { method: 'POST' });
+        meldung(`"${a.buchTitel}" verlängert bis ${a.faelligAm}`);
+        await ladeAusleihen();
     } catch (e) {
         meldung(e.message, true);
     }
@@ -152,6 +198,7 @@ function verbindeEreignisse() {
         li.textContent = `${new Date(ereignis.zeit).toLocaleTimeString()} ${ereignis.typ}: ${ereignis.text}`;
         document.querySelector('#ereignisse').prepend(li);
         ladeBuecher();   // Status aktualisieren, auch wenn ein ANDERER Browser ausgeliehen hat
+        ladeAusleihen();
     });
     ws.addEventListener('close', () => setTimeout(verbindeEreignisse, 3000));  // automatisch neu verbinden
 }
@@ -169,4 +216,5 @@ document.querySelector('#zurueck').addEventListener('click', () => { seite--; la
 document.querySelector('#weiter').addEventListener('click', () => { seite++; ladeBuecher(); });
 
 ladeBuecher().catch((e) => meldung('Backend nicht erreichbar: ' + e.message, true));
+ladeAusleihen().catch(() => {});
 verbindeEreignisse();

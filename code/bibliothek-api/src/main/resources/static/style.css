@@ -84,6 +84,12 @@ input, select { padding: .45rem; border: 1px solid #cfd8d3; border-radius: 6px; 
 .ereignisse { list-style: none; padding: 0; margin: 0; max-height: 260px; overflow-y: auto; font-size: .9rem; }
 .ereignisse li { padding: .35rem 0; border-bottom: 1px dashed #e3e7e5; }
 
+/* Lektion 18 – offene Ausleihen mit Verlängern-Button */
+.ausleihen { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.ausleihen li { display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+                padding: .4rem 0; border-bottom: 1px dashed #e3e7e5; }
+.ausleihen .status { margin-left: .4rem; }
+
 .meldung {
     position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
     background: var(--dunkel); color: white; padding: .75rem 1.25rem; border-radius: var(--radius);

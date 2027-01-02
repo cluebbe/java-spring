@@ -17,7 +17,7 @@
 Notieren Sie für sich (2 Minuten), danach kurze Runde:
 
 1. Was ist Ihr beruflicher Hintergrund, welche Sprachen kennen Sie?
-2. Was wollen Sie nach dieser Woche können? (konkret, z. B. „eine REST-API mit Datenbank bauen“)
+2. Was wollen Sie nach dieser Schulung können? (konkret, z. B. „eine REST-API mit Datenbank bauen“)
 3. Welches Thema der Agenda ist für Sie am wichtigsten?
 
 ---
@@ -94,9 +94,57 @@ Finden Sie in Ihrer IDE die Tastenkürzel für: Klasse suchen, Code formatieren,
 
 # Lösungen
 
-### Lösung Aufgabe 2
+<details>
+<summary><strong>Lösung Aufgabe 1</strong></summary>
+
+Beide Befehle müssen Java 25 zeigen. Beispiel mit Temurin 25 unter macOS:
+
+```
+$ java -version
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+
+$ mvn -version
+Apache Maven 3.10.3 (...)
+Maven home: /opt/homebrew/Cellar/maven/3.10.3/libexec
+Java version: 25.0.5.1, vendor: Eclipse Adoptium, runtime: /Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home
+```
+
+- Die Versionsnummern nach der 25 und der Anbieter (Temurin, Oracle, Homebrew …) dürfen abweichen. Wichtig ist die **25** vorne.
+- `mvn -version` zeigt in der Zeile **Java version**, mit welchem JDK Maven baut. Maven nimmt das JDK aus `JAVA_HOME`, nicht unbedingt das `java` aus dem `PATH`. Zeigen die beiden Befehle unterschiedliche Versionen, zeigt `JAVA_HOME` auf ein anderes JDK als der `PATH`.
+- Maven braucht mindestens Version 3.9. Ältere Versionen funktionieren mit den Plugins der Schulung nicht zuverlässig.
+
+</details>
+
+<details>
+<summary><strong>Lösung Aufgabe 2</strong></summary>
 
 Vollständiges Projekt: [`code/01-hello-maven`](../code/01-hello-maven)
+
+**Schritt 1 – Projekt anlegen.** Der Archetype erzeugt diese Dateien:
+
+```
+hello-maven/
+├── .mvn/
+│   ├── jvm.config
+│   └── maven.config
+├── pom.xml
+└── src/
+    ├── main/java/de/schulung/App.java
+    └── test/java/de/schulung/AppTest.java
+```
+
+`App.java` und `AppTest.java` sind Beispiele der Vorlage. Sie können bleiben oder gelöscht werden.
+
+In IntelliJ: *File → New → Project*, links **Maven Archetype** wählen. Dann:
+- **Name:** `hello-maven`, **JDK:** 25
+- **Archetype:** `org.apache.maven.archetypes:maven-archetype-quickstart`, **Version:** 1.5
+- unter *Advanced Settings*: **GroupId** `de.schulung`, **ArtifactId** `hello-maven`
+
+Ein im Terminal erzeugtes Projekt öffnen Sie mit *File → Open* und der `pom.xml` (als Projekt öffnen).
+
+**Schritt 2 – Java-Version.** In der `pom.xml` die 17 durch 25 ersetzen:
 
 ```xml
 <properties>
@@ -104,6 +152,10 @@ Vollständiges Projekt: [`code/01-hello-maven`](../code/01-hello-maven)
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 </properties>
 ```
+
+Danach in IntelliJ das Maven-Projekt neu laden: das Maven-Symbol oben rechts im Editor oder im Maven-Fenster *Reload All Maven Projects*. Steht beim Start „JDK isn't specified for module“, ist dem Projekt kein JDK zugeordnet: *Project Structure* öffnen (**⌘;** / **Ctrl+Alt+Shift+S**), unter *Project* bei **SDK** das JDK 25 wählen.
+
+**Schritt 3 – Klasse `HelloMaven`** in `src/main/java/de/schulung/hello/HelloMaven.java`:
 
 ```java
 package de.schulung.hello;
@@ -121,7 +173,19 @@ public class HelloMaven {
 }
 ```
 
-Start über Maven, mit Angabe der Hauptklasse:
+**Schritt 4 – Starten.**
+
+Aus der IDE: das grüne ▶ neben `main` → *Run 'HelloMaven.main()'*. Programmargumente tragen Sie unter *Run → Edit Configurations…* bei **Program arguments** ein, z. B. `a b c`.
+
+Ausgabe (mit den Argumenten `a b c`):
+
+```
+Hallo <Ihr Benutzername>!
+Dieses Programm läuft auf Java 25.0.5.1
+Anzahl Programm-Argumente: 3
+```
+
+Über Maven, mit Angabe der Hauptklasse:
 
 ```bash
 mvn compile exec:java -Dexec.mainClass=de.schulung.hello.HelloMaven -Dexec.args="a b c"
@@ -155,7 +219,10 @@ mvn compile exec:java
 mvn compile exec:java -Dexec.args="a b c"   # mit Argumenten
 ```
 
-### Lösung Aufgabe 3
+</details>
+
+<details>
+<summary><strong>Lösung Aufgabe 3</strong></summary>
 
 | Befehl | Wirkung |
 |---|---|
@@ -173,7 +240,10 @@ mvn compile exec:java -Dexec.args="a b c"   # mit Argumenten
   - `pluginManagement` legt die **Versionen der Maven-Plugins** fest (clean, compiler, surefire, jar …). Ohne diese Angaben nimmt Maven die Standardversionen, die in der jeweiligen Maven-Version eingebaut sind. Mit festen Versionen baut das Projekt auf jedem Rechner gleich.
   - Spring-Boot-Projekte (ab Lektion 6) erben all das von `spring-boot-starter-parent`, deshalb ist ihre `pom.xml` kürzer.
 
-### Lösung Bonus
+</details>
+
+<details>
+<summary><strong>Lösung Bonus</strong></summary>
 
 Standard-Tastenkürzel (macOS / Windows und Linux). Je nach Version und eingestellter Tastaturbelegung („Keymap“) können sie abweichen. Sicher finden Sie jede Aktion über die Suche nach Aktionen: IntelliJ **⌘⇧A** / **Ctrl+Shift+A**, Eclipse **⌘3** / **Ctrl+3**.
 
@@ -191,3 +261,5 @@ Die aktuelle Klasse mit `main` startet IntelliJ mit ⌃⇧R / Ctrl+Shift+F10 (De
 **Live-Template `sout`:**
 - **IntelliJ:** Es gibt `sout` schon. `sout` tippen und ↩ oder Tab drücken. Eigene Vorlagen legen Sie unter *Settings → Editor → Live Templates* an, dort finden Sie auch die vorhandenen (`main`, `fori`, `soutv` …).
 - **Eclipse:** Die eingebaute Vorlage heißt `syso`, ausgelöst mit Ctrl+Space. Unter *Preferences → Java → Editor → Templates* können Sie mit *New…* eine Vorlage `sout` mit dem Muster `System.out.println(${cursor});` anlegen.
+
+</details>
